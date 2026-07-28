@@ -31,6 +31,12 @@ Next friday after 2024-03-01 is 2024-03-08 (7 days).
 
 Add `--json` for a machine-readable object instead of the sentence.
 
+## Exit codes
+
+- `0` the calculation succeeded.
+- `1` the date or weekday was rejected.
+- `2` the arguments were malformed.
+
 ## Caveats
 
 - Dates before 1000-01-01 are accepted syntactically but not a design goal.
