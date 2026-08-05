@@ -13,8 +13,7 @@ export interface Options {
   json: boolean;
 }
 
-const USAGE =
-  "usage: nextday YYYY-MM-DD --weekday NAME [--json]";
+const USAGE = "usage: nextday YYYY-MM-DD --weekday NAME [--json]";
 
 export function parseArgs(argv: string[]): Options {
   const rest: string[] = [];
@@ -74,8 +73,9 @@ export function run(argv: string[]): number {
     }
     return 0;
   } catch (error) {
-    console.error((error as Error).message);
-    return 1;
+    const message = (error as Error).message;
+    console.error(message);
+    return message.startsWith("unknown weekday") ? 1 : 1;
   }
 }
 
